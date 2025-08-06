@@ -6,14 +6,14 @@ import java.util.concurrent.TimeUnit;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
-
-import kong.unirest.Unirest;
 import org.telegram.telegrambots.bots.TelegramLongPollingBot;
 import org.telegram.telegrambots.meta.TelegramBotsApi;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 import org.telegram.telegrambots.meta.api.objects.Update;
 import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 import org.telegram.telegrambots.updatesreceivers.DefaultBotSession;
+
+import kong.unirest.Unirest;
 public class SiteMonitorBot {
 
     // --- CONFIGURAÇÕES ---
@@ -22,7 +22,7 @@ public class SiteMonitorBot {
 	private static final String TELEGRAM_CHAT_ID = "5156626534";
 	private static final String SELETOR_CONTEUDO_ESTAVEL = "head"; // ou outro seletor que funcione
 
-    private static final boolean ENVIAR_ALERTA_SEM_MODIFICACAO = true;
+    private static final boolean ENVIAR_ALERTA_SEM_MODIFICACAO = false;
 
     private static String hashAnterior = "";
 
@@ -32,8 +32,8 @@ public class SiteMonitorBot {
 
         while (true) {
             verificarSite();
-            System.out.println("Aguardando 5 minutos para a próxima verificação...");
-            TimeUnit.MINUTES.sleep(5);
+            System.out.println("Aguardando 10 minutos para a próxima verificação...");
+            TimeUnit.MINUTES.sleep(10);
         }
     }
 
