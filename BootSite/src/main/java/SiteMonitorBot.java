@@ -17,23 +17,32 @@ import kong.unirest.Unirest;
 public class SiteMonitorBot {
 
     // --- CONFIGURAÇÕES ---
-	private static final String SITE_URL = "https://fbnovas.edu.br/site/";
-	private static final String TELEGRAM_TOKEN = "8449505256:AAFHVgd4B6OH9QCb5Ju4iUwhBV6r9n7lFkw";
-	private static final String TELEGRAM_CHAT_ID = "5156626534";
-	private static final String SELETOR_CONTEUDO_ESTAVEL = "head"; // ou outro seletor que funcione
-
-    private static final boolean ENVIAR_ALERTA_SEM_MODIFICACAO = false;
+	private static int TTEMPO_HAST = 5;
+	private static String SITE_URL;
+    private static String TELEGRAM_TOKEM;
+    private static String TELEGRAM_CHAT_ID;
+    private static String SELETOR_CONTEUDO_ESTAVEL;
+    private static boolean ENVIAR_ALERTA_SEM_MODIFICACAO = true; // Pode manter esta aqui ou mover para o config
 
     private static String hashAnterior = "";
 
     public static void main(String[] args) throws InterruptedException {
+        // ========== CARREGANDO A CONFIGURAÇÃO ==========
+        System.out.println("Carregando configurações do arquivo config.properties...");
+        ConfigLoader config = new ConfigLoader("config.properties");
+        
+        SITE_URL = config.getProperty("SITE_URL");
+        TELEGRAM_TOKEM = config.getProperty("TELEGRAM_TOKEM");
+        TELEGRAM_CHAT_ID = config.getProperty("TELEGRAM_CHAT_ID");
+        SELETOR_CONTEUDO_ESTAVEL = config.getProperty("SELETOR_CONTEUDO_ESTAVEL");
+        // ===============================================
         System.out.println("Iniciando monitoramento do site...");
         enviarAlertaTelegram("🤖 O monitoramento do site " + SITE_URL + " foi iniciado.");
 
         while (true) {
             verificarSite();
-            System.out.println("Aguardando 10 minutos para a próxima verificação...");
-            TimeUnit.MINUTES.sleep(10);
+            System.out.println("Aguardando " + TTEMPO_HAST + " minutos para a próxima verificação...");
+            TimeUnit.MINUTES.sleep(TTEMPO_HAST);
         }
     }
 
@@ -103,7 +112,7 @@ public class SiteMonitorBot {
     public static void enviarAlertaTelegram(String mensagem) {
         try {
             TelegramBotsApi botsApi = new TelegramBotsApi(DefaultBotSession.class);
-            SimpleTelegramSender bot = new SimpleTelegramSender(TELEGRAM_TOKEN);
+            SimpleTelegramSender bot = new SimpleTelegramSender(TELEGRAM_TOKEM);
             
             SendMessage sendMessage = new SendMessage();
             sendMessage.setChatId(TELEGRAM_CHAT_ID);
