@@ -1,0 +1,9 @@
+# ===================================================================
+# .gitignore recomendado para Projetos Java + Maven
+# ===================================================================
+# Arquivos e Pastas do Maven
+# A pasta 'target' contém todos os arquivos compilados (classes, JARs).
+/target/
+
+# Arquivos de Configuração com Segredos
+config.properties
